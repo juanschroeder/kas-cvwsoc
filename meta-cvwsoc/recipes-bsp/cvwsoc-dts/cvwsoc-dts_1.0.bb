@@ -14,6 +14,8 @@ SRC_URI = " \
     file://cvwsoc-cpu-cva6.dtsi \
     file://cvwsoc-cpu-cva6rv32.dtsi \
     file://cvwsoc-cpu-vexrv32.dtsi \
+    file://cvwsoc-cpu-vexiirv32.dtsi \
+    file://cvwsoc-cpu-vexii.dtsi \
     file://cvwsoc-cpu-wally.dtsi \
     file://cvwsoc-cpu-wallyrv32.dtsi \
     file://cvwsoc-cva6-genesys2.dts \
@@ -28,6 +30,10 @@ SRC_URI = " \
     file://cvwsoc-vexrv32-genesys2.dts \
     file://cvwsoc-vexrv32-nexysa7.dts \
     file://cvwsoc-vexrv32-virt.dts \
+    file://cvwsoc-vexii-genesys2.dts \
+    file://cvwsoc-vexii-virt.dts \
+    file://cvwsoc-vexiirv32-genesys2.dts \
+    file://cvwsoc-vexiirv32-virt.dts \
     file://cvwsoc-wally-genesys2.dts \
     file://cvwsoc-wally-genesys2xc7.dts \
     file://cvwsoc-wally-nexysa7.dts \
@@ -51,4 +57,4 @@ do_deploy() {
 
 FILES:${PN} = "${datadir}/cvwsoc-dts"
 
-COMPATIBLE_MACHINE = "(cvwsoc|cva6soc|vexriscvsoc)"
+COMPATIBLE_MACHINE = "(cvwsoc|cva6soc|vexriscvsoc|vexiiriscvsoc)"

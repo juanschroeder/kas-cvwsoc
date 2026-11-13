@@ -1,0 +1,32 @@
+/dts-v1/;
+
+/include/ "cvwsoc-cpu-vexiirv32.dtsi"
+/include/ "cvwsoc.dtsi"
+/include/ "cvwsoc-board-virt.dtsi"
+
+/ {
+  model = "CVWSoC VexiiRiscv RV32 virtual platform";
+  compatible = "cvwsoc,vexiirv32-virt", "cvwsoc,cvwsoc";
+
+  // Initrd addresses depend on the loaded image, not on the CPU. For CPIO
+  // boot, the image recipe or bootloader must set linux,initrd-start/end
+  // to the actual load address and exclusive end (start + byte size).
+  // JFFS2/SD-root boot needs no initrd properties. The existing simulator
+  // wrapper selects bootargs and supplies/removes these properties per mode.
+  chosen {
+    bootargs = "earlycon=uart8250,mmio,0x10000000 console=ttyS0,115200 rdinit=/bin/sh";
+  };
+
+  cpus {
+    timebase-frequency = <100000000>;
+    cpu@0 { clock-frequency = <100000000>; };
+  };
+};
+
+&refclk { clock-frequency = <100000000>; };
+&busclk { clock-frequency = <100000000>; };
+
+&{/soc/uart@10000000} {
+  /delete-property/ clocks;
+  clock-frequency = <3686400>;
+};
