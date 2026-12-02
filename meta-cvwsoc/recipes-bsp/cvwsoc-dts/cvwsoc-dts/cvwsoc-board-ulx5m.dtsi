@@ -1,0 +1,11 @@
+/include/ "cvwsoc-pmods.dtsi"
+
+/ {
+
+  memory@80000000 {
+    device_type = "memory";
+    // 64MB RAM
+    reg = <0x00 0x80000000 0x00 0x4000000>;
+  };
+
+};

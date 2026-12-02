@@ -46,6 +46,15 @@ IMAGE_INSTALL:append = " alsa-lib \
                         alsa-utils-alsactl "
 
 
+IMAGE_INSTALL:remove:vexriscvminsoc32 = " \
+            alsa-lib alsa-utils-aplay alsa-utils-amixer alsa-utils-speakertest alsa-utils-alsactl \
+            devmem2 \
+            memtester \
+            kmod \
+            usbutils \
+            htop \
+            "
+
 disable_udev_startup() {
     rm -f ${IMAGE_ROOTFS}/etc/rcS.d/S04udev
 }

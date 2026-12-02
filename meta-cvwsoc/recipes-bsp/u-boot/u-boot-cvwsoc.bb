@@ -47,10 +47,12 @@ do_configure:append:cvwsoc() {
 
 # No float for CV32A6
 SRC_URI:append:cva6soc32 = " file://fragment-disable-float.cfg"
+SRC_URI:append:vexriscvminsoc32 = " file://fragment-disable-float.cfg"
 
 # Neither VexRiscv nor VexiiRiscv implements Zbb.
 SRC_URI:append:vexriscvsoc = " file://fragment-disable-zbb.cfg"
 SRC_URI:append:vexiiriscvsoc = " file://fragment-disable-zbb.cfg file://fragment-vexii-no-cbo.cfg"
+SRC_URI:append:vexriscvminsoc32 = " file://fragment-disable-zbb.cfg file://fragment-disable-rvc.cfg "
 
 
 IMAGE_BOOT_FILES:remove = "boot.scr.uimg"
