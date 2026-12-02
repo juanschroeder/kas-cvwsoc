@@ -10,10 +10,12 @@ SRC_URI = " \
     file://cvwsoc-pmods.dtsi \
     file://cvwsoc-board-genesys2.dtsi \
     file://cvwsoc-board-nexysa7.dtsi \
+    file://cvwsoc-board-ulx5m.dtsi \
     file://cvwsoc-board-virt.dtsi \
     file://cvwsoc-cpu-cva6.dtsi \
     file://cvwsoc-cpu-cva6rv32.dtsi \
     file://cvwsoc-cpu-vexrv32.dtsi \
+    file://cvwsoc-cpu-vexminrv32.dtsi \
     file://cvwsoc-cpu-vexiirv32.dtsi \
     file://cvwsoc-cpu-vexii.dtsi \
     file://cvwsoc-cpu-wally.dtsi \
@@ -30,6 +32,7 @@ SRC_URI = " \
     file://cvwsoc-vexrv32-genesys2.dts \
     file://cvwsoc-vexrv32-nexysa7.dts \
     file://cvwsoc-vexrv32-virt.dts \
+    file://cvwsoc-vexminrv32-ulx5m.dts \
     file://cvwsoc-vexii-genesys2.dts \
     file://cvwsoc-vexii-virt.dts \
     file://cvwsoc-vexiirv32-genesys2.dts \

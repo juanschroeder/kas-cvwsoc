@@ -110,6 +110,8 @@ SRC_URI:append = " ${@bb.utils.contains('DISTRO_FEATURES', 'fbcon', \
 
 SRC_URI:append:cvwsoc-renode-u540 = " file://fragment-sifive.cfg "
 
+SRC_URI:append:vexriscvminsoc32 = " file://fragment-disable-rvc.cfg "
+
 COMPATIBLE_MACHINE = "(cvwsoc)"
 
 # copy files where they are expected

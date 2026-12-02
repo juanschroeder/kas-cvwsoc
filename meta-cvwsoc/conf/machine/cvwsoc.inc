@@ -51,7 +51,10 @@ CVWSOC_DTS_FILENAME ?= "cvwsoc-${CVWSOC_CPU}-${CVWSOC_BOARDNAME}"
 #============================================
 # SBI Configuration
 RISCV_SBI_FDT ?= "${CVWSOC_DTS_FILENAME}.dtb"
-unset RISCV_SBI_PAYLOAD
+# no FDT relocation (override default 0x2200000 and 0x82200000 values), OpenSBI will forward the DTB address loaded by the previous (bootrom) stage
+EXTRA_OEMAKE:remove:pn-opensbi = "FW_FDT_PATH=${DEPLOY_DIR_IMAGE}/${RISCV_SBI_FDT}"
+EXTRA_OEMAKE:append:pn-opensbi = " FW_JUMP_FDT_OFFSET= FW_JUMP_FDT_ADDR= FW_PAYLOAD_FDT_OFFSET="
+
 #============================================
 
 #============================================
@@ -84,6 +87,8 @@ UBOOT_DTS = "uboot-${CVWSOC_DTS_FILENAME}"
 # Check if this is really needed (CONFIG_DEFAULT_DEVICE_TREE is set)
 UBOOT_DTB_BINARY = "${UBOOT_DTS}.dtb"
 #============================================
+
+KERNEL_ENTRYPOINT = "0x80400000"
 
 #============================================
 # Machine Features

@@ -94,7 +94,7 @@
       #address-cells = <0x00>;
     };
 
-    spi@13000 {
+    spi: spi@13000 {
       compatible = "sifive,spi0";
       interrupt-parent = <&plic>;
       interrupts = <0x14>;
@@ -224,7 +224,7 @@
     */
 
     /* AXI/AXI Stream DMA controller */
-    idma: dma-controller@10082000  {
+    idma_tx: dma-controller@10082000  {
       model = "eth,idma-engine";
       compatible = "eth,idma-engine";
       reg = <0x0 0x10082000 0x0 0x1000>;
@@ -239,7 +239,7 @@
       memory-region = <&uncached_memory_idma>;
     };
 
-    usb@100c0000 {
+    usb: usb@100c0000 {
         compatible = "generic-ohci";
         reg = <0x0 0x100C0000 0x0 0x1000>;
         interrupt-parent = <&plic>;
@@ -249,7 +249,7 @@
     };
 
 
-    mmc@10090000 {
+    sdhc: mmc@10090000 {
         #address-cells = <1>;
         #size-cells = <0>;
         reg = <0 0x10090000 0x0 0x2000>;
