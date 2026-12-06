@@ -1,0 +1,25 @@
+/dts-v1/;
+
+ /include/ "cvwsoc-cpu-vexiirv32.dtsi"
+ /include/ "cvwsoc.dtsi"
+ /include/ "cvwsoc-board-nexysa7.dtsi"
+
+/ {
+  model = "CVWSoC Vexiiriscv RV32 on Nexys A7";
+  compatible = "cvwsoc,cva6-genesys2", "cvwsoc,cvwsoc";
+
+  cpus {
+    timebase-frequency = <100000000>;
+    cpu@0 {
+      clock-frequency = <100000000>;
+    };
+  };
+
+
+};
+
+&eth0 { status = "disabled"; };
+&wb_eth0 { status = "okay"; };
+
+&refclk { clock-frequency = <100000000>; };
+&busclk { clock-frequency = <60000000>; };

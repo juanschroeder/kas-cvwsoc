@@ -49,13 +49,14 @@ do_configure:append:cvwsoc() {
 SRC_URI:append:cva6soc32 = " file://fragment-disable-float.cfg"
 SRC_URI:append:vexriscvminsoc32 = " file://fragment-disable-float.cfg"
 
-# Neither VexRiscv nor VexiiRiscv implements Zbb.
+# VexRiscv, VexiiRiscv and NaxRiscv do not implement Zbb.
 SRC_URI:append:vexriscvsoc = " file://fragment-disable-zbb.cfg"
-SRC_URI:append:vexiiriscvsoc = " file://fragment-disable-zbb.cfg file://fragment-vexii-no-cbo.cfg"
+SRC_URI:append:vexiiriscvsoc = " file://fragment-disable-zbb.cfg"
+SRC_URI:append:naxriscvsoc = " file://fragment-disable-zbb.cfg file://fragment-disable-zicbom.cfg"
 SRC_URI:append:vexriscvminsoc32 = " file://fragment-disable-zbb.cfg file://fragment-disable-rvc.cfg "
 
 
 IMAGE_BOOT_FILES:remove = "boot.scr.uimg"
 # disable env for now
 UBOOT_ENV = ""
-COMPATIBLE_MACHINE = "(cvwsoc|cva6soc|vexriscvsoc|vexiiriscvsoc|cvwsoc-renode-u540)"
+COMPATIBLE_MACHINE = "(cvwsoc|cva6soc|vexriscvsoc|vexiiriscvsoc|naxriscvsoc|cvwsoc-renode-u540)"

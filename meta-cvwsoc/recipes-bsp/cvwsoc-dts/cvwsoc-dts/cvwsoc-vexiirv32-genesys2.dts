@@ -9,14 +9,14 @@
   compatible = "cvwsoc,cva6-genesys2", "cvwsoc,cvwsoc";
 
   cpus {
-    timebase-frequency = <110000000>;
+    timebase-frequency = <120000000>;
     cpu@0 {
-      clock-frequency = <110000000>;
+      clock-frequency = <120000000>;
     };
   };
 
 
 };
 
-&refclk { clock-frequency = <110000000>; };
+&refclk { clock-frequency = <120000000>; };
 &busclk { clock-frequency = <100000000>; };
