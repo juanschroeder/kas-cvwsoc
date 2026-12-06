@@ -1,0 +1,25 @@
+/dts-v1/;
+
+ /include/ "cvwsoc-cpu-nax.dtsi"
+ /include/ "cvwsoc.dtsi"
+ /include/ "cvwsoc-board-nexysa7.dtsi"
+
+/ {
+  model = "CVWSoC NaxRiscv RV64 on Digilent Nexys A7";
+  compatible = "cvwsoc,nax-nexysa7", "cvwsoc,cvwsoc";
+
+  cpus {
+    timebase-frequency = <100000000>;
+    cpu@0 {
+      clock-frequency = <100000000>;
+    };
+  };
+
+
+};
+
+&eth0 { status = "disabled"; };
+&wb_eth0 { status = "okay"; };
+
+&refclk { clock-frequency = <100000000>; };
+&busclk { clock-frequency = <60000000>; };

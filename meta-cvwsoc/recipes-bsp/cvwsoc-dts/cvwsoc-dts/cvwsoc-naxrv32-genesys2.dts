@@ -1,0 +1,22 @@
+/dts-v1/;
+
+ /include/ "cvwsoc-cpu-naxrv32.dtsi"
+ /include/ "cvwsoc.dtsi"
+ /include/ "cvwsoc-board-genesys2.dtsi"
+
+/ {
+  model = "CVWSoC NaxRiscv RV32 on Digilent Genesys 2";
+  compatible = "cvwsoc,naxrv32-genesys2", "cvwsoc,cvwsoc";
+
+  cpus {
+    timebase-frequency = <120000000>;
+    cpu@0 {
+      clock-frequency = <120000000>;
+    };
+  };
+
+
+};
+
+&refclk { clock-frequency = <120000000>; };
+&busclk { clock-frequency = <100000000>; };

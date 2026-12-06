@@ -1,0 +1,27 @@
+// RV64GC, one hart, M/S/U, Sv39; no Zicbom.
+/ {
+  cpus {
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    cpu@0 {
+      device_type = "cpu";
+      reg = <0>;
+      status = "okay";
+      compatible = "riscv";
+      riscv,isa = "rv64imafdc_zicsr_zifencei_zicntr_zihpm";
+      riscv,isa-base = "rv64i";
+      riscv,isa-extensions = "i", "m", "a", "f", "d", "c",
+                             "zicsr", "zifencei", "zicntr", "zihpm",
+                             "zaamo", "zalrsc", "zca", "zcd";
+      mmu-type = "riscv,sv39";
+
+      cpu_intc: interrupt-controller {
+        #address-cells = <0>;
+        #interrupt-cells = <1>;
+        interrupt-controller;
+        compatible = "riscv,cpu-intc";
+      };
+    };
+  };
+};
