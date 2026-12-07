@@ -9,6 +9,7 @@ It's Yocto (Kas) based.
 Platforms: 
 - Genesys 2
 - Nexys A7
+- ULX5M-GS (Gatemate) 
 - Virtual (Verilator) platform
 - Renode (FU540 Co-simulation with CVWSoC)
 
@@ -16,6 +17,8 @@ Soft CPUs:
 - Core-V Wally 32/64 bits
 - CV64A6, CV32A6 (CVA6S+ uses the same build)
 - Vexriscv
+- Vexiiriscv
+- Naxriscv
 - SiFive FU540 (Renode co-simulation)
 
 
@@ -40,6 +43,9 @@ The builds below are images for specific targets.
 - 'vexriscvsoc-virt32-tiny.yml':  Vexriscv (RV32) simulation image
 - 'vexriscvsoc-nexysa7rv32-doom.yml': Vexriscv image for Nexys A7 (RV32)
 - 'vexriscvsoc-genesys2rv32-doom.yml': Vexriscv image for Genesys 2 (RV32)
+- 'vexxiiriscv...' targets: Vexiiriscv targets
+- 'naxriscv...' targets: Naxriscv targets
+- 'vexriscvminsoc-ulx5mrv32-bringup.yml': ULX5M GS target, building OpenSBI, DTB and Kernel+initramfs images to be used for network boot.
 - etc
 
 E.g. 
@@ -64,4 +70,6 @@ All targets above boot and mount rootfs from the SD card (simulation and co-simu
 [1] https://github.com/juanschroeder/cvw/tree/cvwsoc
 
 [2] https://github.com/openhwgroup/cvw/
+
+[2] ULX5M-GS: https://github.com/intergalaktik/ulx5m-gs
 
