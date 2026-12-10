@@ -5,7 +5,7 @@ DEPENDS += " u-boot-tools-native "
 # Stage the canonical CVWSoC DTS sources for the later U-Boot DTS integration.
 DEPENDS:append:cvwsoc = " cvwsoc-dts"
 
-SRCREV:cvwsoc = "1be75b873a9e3527d240dacd9138cd63710e5df7"
+SRCREV:cvwsoc = "44bd03a001999fad8e03efa38dca671cc26b874a"
 
 FILESEXTRAPATHS:prepend := "${THISDIR}:${PN}:"
 SRC_URI:cvwsoc = "git://github.com/juanschroeder/u-boot.git;protocol=https;nobranch=1"
@@ -24,6 +24,9 @@ LIC_FILES_CHKSUM:cvwsoc = "file://Licenses/README;md5=2ca5f2c35c8cc335f0a1975663
 # Temporary patches for the WIP xc7 build
 SRC_URI:append:cvwsoc-genesys2xc7 = " file://0002-mmc-spi-timeout.patch"
 SRC_URI:append:cvwsoc-genesys2xc7 = " file://0003-xc7-change-default-dtb.patch"
+
+# Generic U-Boot proper uses the firmware DTB; legacy targets still deploy theirs.
+UBOOT_DTB:cvwsoc = "${@'' if d.getVar('UBOOT_MACHINE') in ['openhwgroup_cvwsoc_defconfig', 'openhwgroup_cvwsoc_rv32_defconfig'] else '1'}"
 
 # Override generic u-boot board config
 SRC_URI:append:cvwsoc = " file://fragment-set-dtb-placeholder.cfg "
