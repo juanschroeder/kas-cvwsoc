@@ -26,7 +26,3 @@
 &refclk { clock-frequency = <100000000>; };
 &busclk { clock-frequency = <100000000>; };
 
-&{/soc/uart@10000000} {
-  /delete-property/ clocks;
-  clock-frequency = <3686400>;
-};
